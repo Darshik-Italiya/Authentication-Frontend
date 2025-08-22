@@ -7,7 +7,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await api.get("/user");
+        const response = await api.get("/me");
         setUser(response.data.user);
       } catch (error) {
         console.error("Error fetching profile:", error);
@@ -18,19 +18,20 @@ const Profile = () => {
   }, []);
 
   if (!user) {
-    return <h2>No user logged in</h2>;
+    return <h2 className="text-white">Loading...</h2>;
   }
 
   return (
-    <div>
-      <h2>Profile Page</h2>
-      <p>
-        <b>Name:</b> {user.name}
-      </p>
-      <p>
-        <b>Email:</b> {user.email}
-      </p>
-      <img src={user.picture} alt="profile" />
+    <div className="flex justify-center items-center h-screen bg-gray-900 text-white">
+      <div className="bg-gray-800 p-8 rounded-2xl shadow-lg w-96 text-center">
+        <img
+          src={user.picture}
+          alt="Profile"
+          className="rounded-full w-24 h-24 mx-auto mb-4"
+        />
+        <h2 className="text-xl font-semibold mb-1">{user.name}</h2>
+        <p className="text-gray-300">{user.email}</p>
+      </div>
     </div>
   );
 };
